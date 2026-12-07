@@ -1,5 +1,5 @@
 using System.Text.Json;
-using EventHub.ApiTests.Assertions;
+using EventHub.Core.Helpers;
 using Allure.NUnit;
 using EventHub.ApiTests.Hooks;
 using EventHub.Core.Builders;
@@ -40,6 +40,9 @@ public class CreateEventTests : ApiHooks
             Assert.That(created.TotalSeats, Is.EqualTo(input.TotalSeats));
             Assert.That(created.ImageUrl, Is.EqualTo(input.ImageUrl));
         });
+
+        //DELETE
+        System.Console.WriteLine($"\n this is the event title: {input.Title}\n");
 
         var fetched = await Services.Events.GetEventById(created!.Id);
 

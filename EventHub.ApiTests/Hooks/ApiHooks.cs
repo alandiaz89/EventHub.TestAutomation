@@ -1,6 +1,6 @@
 using System.Text;
 using Allure.Net.Commons;
-using EventHub.Core.Cleanup;
+using EventHub.Core.Helpers;
 using EventHub.Core.Http;
 using EventHub.Core.Services;
 using EventHub.Core.Config;

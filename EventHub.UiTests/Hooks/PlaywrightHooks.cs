@@ -10,7 +10,6 @@ namespace EventHub.UiTests.Hooks;
 
 public abstract class PlaywrightHooks
 {
-    // Read-only after loading, so it is safe to share between fixtures running in parallel.
     private static readonly Lazy<TestConfig> SharedConfig = new(TestConfig.Load);
 
     private IPlaywright? _playwright;
@@ -55,7 +54,6 @@ public abstract class PlaywrightHooks
         }
         finally
         {
-            // Each step runs even if the one before it throws, so a failed close cannot leak a browser process.
             try
             {
                 if (_context != null) await _context.CloseAsync();

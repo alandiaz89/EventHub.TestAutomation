@@ -1,10 +1,4 @@
 namespace EventHub.Core.TestData;
-
-/// <summary>
-/// Valid values for the event fields the API accepts. <see cref="Builders.CreateEventRequestBuilder"/> picks from these,
-/// so each generated event looks different. Title, category and event date are not here: the builder generates them
-/// (unique title, enum category, a future date).
-/// </summary>
 public static class EventData
 {
     public static readonly IReadOnlyList<string> Descriptions =
@@ -69,6 +63,4 @@ public static class EventData
         "https://example.com/images/community.jpg",
         "https://example.com/images/networking.jpg"
     ];
-
-    public static T Random<T>(IReadOnlyList<T> options) => options[System.Random.Shared.Next(options.Count)];
 }

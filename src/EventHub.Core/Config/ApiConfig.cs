@@ -8,6 +8,5 @@ public sealed class ApiConfig
     public static ApiConfig From(TestConfig config) =>
         Uri.TryCreate(config.ApiBaseUrl, UriKind.Absolute, out _)
             ? new ApiConfig { BaseUrl = config.ApiBaseUrl, TimeoutSeconds = config.TimeoutSeconds }
-            : throw new InvalidOperationException(
-                $"ApiBaseUrl must be an absolute URL (current value: '{config.ApiBaseUrl}'). Set it in appsettings.json.");
+            : throw new InvalidOperationException($"ApiBaseUrl must be an absolute URL (current value: '{config.ApiBaseUrl}'). Set it in appsettings.json.");
 }

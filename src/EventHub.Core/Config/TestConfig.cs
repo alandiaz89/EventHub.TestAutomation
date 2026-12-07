@@ -32,6 +32,6 @@ public class TestConfig
             .AddJsonFile("appsettings.local.json", optional: true)
             .AddEnvironmentVariables()
             .Build()
-            .Get<TestConfig>() ?? throw new InvalidOperationException("Could not bind test configuration,");
+            .Get<TestConfig>() ?? throw new InvalidOperationException("Could not bind test configuration file to TestConfig. Check that appsettings.json exists and has values");
     }
 }

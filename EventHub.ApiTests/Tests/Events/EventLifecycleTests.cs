@@ -1,6 +1,6 @@
 using Allure.Net.Commons;
 using Allure.NUnit;
-using EventHub.ApiTests.Assertions;
+using EventHub.Core.Helpers;
 using EventHub.ApiTests.Hooks;
 using EventHub.Core.Builders;
 using EventHub.Core.Http;

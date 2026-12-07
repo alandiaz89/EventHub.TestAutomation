@@ -1,11 +1,11 @@
 using EventHub.Core.Models.Auth;
-
+using EventHub.Core.Helpers;
 namespace EventHub.Core.Builders;
 
 public sealed class AuthRequestBuilder
 {
-    private string _email = $"api.user.{Guid.NewGuid():N}@example.com";
-    private string _password = Guid.NewGuid().ToString("N")[..6];
+    private string _email = $"api.user.{HelperMethods.RandomId(5)}@test.com";
+    private string _password = HelperMethods.RandomId(6);
 
     public AuthRequestBuilder WithEmail(string email)
     {

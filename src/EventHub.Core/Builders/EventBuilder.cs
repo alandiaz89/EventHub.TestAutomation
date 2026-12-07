@@ -1,21 +1,22 @@
 using EventHub.Core.Models.Events;
 using EventHub.Core.TestData;
+using EventHub.Core.Helpers;
 
 namespace EventHub.Core.Builders;
 
 public sealed class CreateEventRequestBuilder
 {
-    private string _title = $"Api Event {Guid.NewGuid():N}";
+    private string _title = $"Api Event {HelperMethods.RandomId(6)}";
     // Defaults are picked at random from EventData so generated events vary; tests override only what they assert on.
-    private string? _description = EventData.Random(EventData.Descriptions);
+    private string? _description = HelperMethods.Random(EventData.Descriptions);
     private string _category = nameof(EventCategory.Conference);
     private DateTimeOffset _eventDate = DateTimeOffset.UtcNow.AddDays(30);
-    private string _venue = EventData.Random(EventData.Venues);
-    private string _city = EventData.Random(EventData.Cities);
-    private decimal _price = EventData.Random(EventData.Prices);
-    private int _totalSeats = EventData.Random(EventData.TotalSeats);
+    private string _venue = HelperMethods.Random(EventData.Venues);
+    private string _city = HelperMethods.Random(EventData.Cities);
+    private decimal _price = HelperMethods.Random(EventData.Prices);
+    private int _totalSeats = HelperMethods.Random(EventData.TotalSeats);
 
-    private string? _imageUrl = EventData.Random(EventData.ImageUrls);
+    private string? _imageUrl = HelperMethods.Random(EventData.ImageUrls);
 
     public CreateEventRequestBuilder WithTitle(string title)
     {

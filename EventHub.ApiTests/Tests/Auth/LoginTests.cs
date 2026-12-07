@@ -1,5 +1,5 @@
 using System.Text.Json;
-using EventHub.ApiTests.Assertions;
+using EventHub.Core.Helpers;
 using Allure.NUnit;
 using EventHub.ApiTests.Hooks;
 using EventHub.Core.Builders;

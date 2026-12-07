@@ -1,4 +1,4 @@
-namespace EventHub.Core.Cleanup;
+namespace EventHub.Core.Helpers;
 
 /// <summary>Collects cleanup actions during a test and runs them (newest first) in teardown.</summary>
 public sealed class CleanupRegistry

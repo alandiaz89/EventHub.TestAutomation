@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Text.Json;
 using Allure.NUnit;
-using EventHub.ApiTests.Assertions;
+using EventHub.Core.Helpers;
 using EventHub.ApiTests.Hooks;
 using EventHub.Core.Builders;
 

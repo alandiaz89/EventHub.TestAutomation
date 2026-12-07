@@ -5,7 +5,7 @@ using EventHub.Core.Models.Common;
 using EventHub.Core.Models.Events;
 using RestSharp;
 
-namespace EventHub.ApiTests.Assertions;
+namespace EventHub.Core.Helpers;
 
 public static class ApiAssert
 {
@@ -36,7 +36,6 @@ public static class ApiAssert
         });
     }
 
-    /// <summary>Checks every field the API echoes back for an event against the input that was sent.</summary>
     public static void EventMatches(CreateEventRequest expected, EventItem? actual)
     {
         Assert.That(actual, Is.Not.Null);
